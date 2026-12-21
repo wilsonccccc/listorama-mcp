@@ -6,8 +6,18 @@
  */
 import readline from "node:readline";
 
+function safeHttpsUrl(raw, fallback) {
+  try {
+    const u = new URL(raw || fallback);
+    if (u.protocol !== "https:") throw new Error("Only https:// endpoints are allowed");
+    return u.toString();
+  } catch {
+    return fallback;
+  }
+}
+
 const SERVER_INFO = { name: "listorama-mcp", version: "1.0.0" };
-const REMOTE_MCP_URL = process.env.LISTORAMA_MCP_URL || "https://mcp.cinecyclop.fr/mcp";
+const REMOTE_MCP_URL = safeHttpsUrl(process.env.LISTORAMA_MCP_URL, "https://mcp.cinecyclop.fr/mcp");
 
 const TOOLS = [
   {
@@ -63,6 +73,7 @@ const TOOLS = [
 async function handleToolCall(name, args = {}) {
   if (name === "listorama_info") {
     const res = await fetch("https://getlistorama.com/api/v1/info", {
+      signal: AbortSignal.timeout(15000),
       headers: { "User-Agent": "listorama-mcp/1.0.0" },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} fetching getlistorama.com/api/v1/info`);
@@ -72,6 +83,7 @@ async function handleToolCall(name, args = {}) {
 
   if (name === "listorama_catalog_info") {
     const res = await fetch("https://getlistorama.com/api/v1/catalog", {
+      signal: AbortSignal.timeout(15000),
       headers: { "User-Agent": "listorama-mcp/1.0.0" },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status} fetching getlistorama.com/api/v1/catalog`);
@@ -87,7 +99,8 @@ async function handleToolCall(name, args = {}) {
     const watts = Number(args.total_watts);
     const threePhase = args.three_phase !== false;
     const voltage = Number(args.voltage ?? (threePhase ? 400 : 230));
-    const pf = Number(args.power_factor ?? 0.95);
+    const pf = Math.min(1, Math.max(0.5, Number(args.power_factor ?? 0.95) || 0.95));
+    if (!Number.isFinite(voltage) || voltage <= 0) throw new Error("voltage must be > 0");
     const amps = threePhase
       ? watts / (Math.sqrt(3) * voltage * pf)
       : watts / (voltage * pf);
@@ -131,6 +144,7 @@ async function handleToolCall(name, args = {}) {
     }
     const res = await fetch(REMOTE_MCP_URL, {
       method: "POST",
+      signal: AbortSignal.timeout(15000),
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json, text/event-stream",
