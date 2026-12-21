@@ -1,0 +1,21 @@
+{
+  "name": "@nolocome-glitch/listorama-mcp",
+  "version": "1.0.0",
+  "description": "Open-source stdio MCP server and remote Streamable HTTP bridge for Listorama film & TV equipment lists.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "listorama-mcp": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nolocome-glitch/listorama-mcp.git"
+  },
+  "homepage": "https://getlistorama.com/mcp/"
+}

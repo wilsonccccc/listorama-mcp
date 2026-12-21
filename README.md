@@ -32,3 +32,16 @@ OAuth account linking is also supported server-side for compatible MCP clients (
 - Free Film Equipment List Templates (PDF & CSV): https://getlistorama.com/en/templates/
 - Free Film Set Power & 3-Phase Calculator: https://getlistorama.com/en/tools/set-power-calculator/
 - Community: https://www.reddit.com/r/listorama/
+
+## Run Locally (Stdio / Docker)
+
+This repository includes a zero-dependency Node.js (>= 20) stdio MCP server () and  that exposes public discovery/utility tools alongside an authenticated remote Streamable HTTP bridge:
+
+```bash
+# Run directly with Node.js (zero npm install required)
+node src/index.js
+
+# Or build & run with Docker
+docker build -t listorama-mcp .
+docker run -i --rm listorama-mcp
+```
