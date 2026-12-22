@@ -1,5 +1,7 @@
 # Listorama MCP Server (Film & TV Equipment Lists)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-nolocome-glitch-listorama-mcp-a86b8cca/badge.svg)](https://www.tensorblock.co/mcp/servers/github-nolocome-glitch-listorama-mcp-a86b8cca)
+
 Official Model Context Protocol (MCP) remote server documentation and configuration for **[Listorama](https://getlistorama.com/en/)** — cinema equipment list software for camera, lighting, and grip crews across iOS, iPad, Android, macOS, and Web.
 
 ## Remote MCP Endpoint
